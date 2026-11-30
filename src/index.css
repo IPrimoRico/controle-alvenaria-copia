@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom subtle scrollbars for desktop & tablet */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Hide scrollbar on touch-scrollable horizontal pill bars (tablet/mobile) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth interactive SVG walls */
+.svg-wall-interactive {
+  cursor: pointer;
+  transition: fill 150ms ease, stroke 150ms ease, opacity 150ms ease, filter 150ms ease;
+}
+
+.svg-wall-interactive:hover {
+  filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.35));
+}
+
+.svg-wall-selected {
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.55));
+}

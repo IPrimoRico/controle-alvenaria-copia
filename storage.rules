@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidImage() {
+      return request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    function isValidSvg() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType == 'image/svg+xml';
+    }
+
+    // Fotos de perfil de pedreiros, retrabalhos e advertências
+    match /obras/{obraId}/fotos/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidImage();
+    }
+
+    // Plantas SVG customizadas da obra
+    match /obras/{obraId}/plantas/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidSvg();
+    }
+  }
+}
